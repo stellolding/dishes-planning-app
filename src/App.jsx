@@ -317,15 +317,19 @@ export default class App extends Component {
             const chosen = s.menu[i];
             const list = poolFor(sl, s.lc).list;
             const glyph = CATS[sl.cat].glyph;
-            return (
-              <div className="course" key={i}>
-                {multi && (
+            // A course with `split` (Meal prep) is listed in sections by style tag, e.g. Eastern / Western.
+            const groups = sl.split
+              ? sl.split.map(([tag, label]) => ({ label, items: list.filter((d) => d.c.includes(tag)) })).filter((g) => g.items.length)
+              : [{ label: sl.label, items: list }];
+            return groups.map((g) => (
+              <div className="course" key={i + g.label}>
+                {(multi || sl.split) && (
                   <div className="course-head">
-                    <span className="eyebrow">{sl.label} · {list.length}</span>
-                    <span className="chosen">{chosen ? chosen.name : ''}</span>
+                    <span className="eyebrow">{g.label} · {g.items.length}</span>
+                    <span className="chosen">{multi && chosen ? chosen.name : ''}</span>
                   </div>
                 )}
-                {list.map((d) => {
+                {g.items.map((d) => {
                   const picked = !!(chosen && chosen.id === d.id);
                   return (
                     <button key={d.id} className={'item' + (picked ? ' picked' : '')} aria-pressed={picked}
@@ -340,7 +344,7 @@ export default class App extends Component {
                   );
                 })}
               </div>
-            );
+            ));
           })}
         </div>
         {multi && (

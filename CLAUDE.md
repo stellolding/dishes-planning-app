@@ -38,7 +38,7 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
 |---|---|
 | Dinner | Main (everyday) · Veg · Soup (everyday) |
 | Lunch | 1 dish from my lunch list, everyday or fancy (includes lamb rib, chicken, chikhirtma and Turkish fish soups; not the tofu soup) |
-| Meal prep | Main (everyday) · Veg |
+| Meal prep | 1 dish from my meal-prep list (`prep` tag): everyday mains that keep, plus 豆腐包菜米纸, 西红柿炒蛋, cauliflower with bacon, edamame with tiny shrimp and 毛豆炒咸肉. See all splits it into Eastern and Western. Noodle/pasta dishes, 红烧豆腐 and 蟹黄蛋 are left out (they are in Dinner and Lunch). |
 | Breakfast | 1 everyday breakfast |
 | Friends over | Main (all mains + party dishes) · Veg · Appetizer (凉拌 + starters) · Soup · Dessert (Western + Chinese) |
 | Fancy dinner | 1 fancy main or party dish |
@@ -51,7 +51,7 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
 ## Dish data
 
 Each dish is `[name, courses, effort, lowCarb, note, recipeUrl]`:
-- **courses:** a space-separated list of tags: `main veg cold starter soup party bfast sweet csweet drink potluck learn lunch dinner`. `lunch`/`dinner` say which of my original lists a main came from (`dinner` is no longer used by an occasion since Simple dinner was removed).
+- **courses:** a space-separated list of tags: `main veg cold starter soup party bfast sweet csweet drink potluck learn lunch dinner prep east west`. `lunch`/`dinner` say which of my original lists a main came from (`dinner` is no longer used by an occasion since Simple dinner was removed). `prep` puts a dish in Meal prep, and every `prep` dish also has `east` or `west`, its section in See all.
 - **effort:** `e` everyday or `f` fancy. Claude sorted these. Examples: cold soba is everyday, miso soy sea bass is fancy; oatmeal is everyday, 萝卜烙 and ricotta pancakes are fancy.
 - **lowCarb:** Claude decided these too. Anything built on rice, noodles, bread or potato is not low-carb.
 - Family dishes ("Alex's pick" / "Stella's pick") are folded into the mains. There is no separate family occasion.
