@@ -10,7 +10,7 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
   - `src/storage.js`: localStorage for the Low-carb setting and the "Cooked it" log.
   - `src/styles.css`, `src/assets/porcelain-back.svg` (the 青花 card back).
   - Run: `npm run dev` (dev server on port 5173). Build: `npm run build` → `dist/`.
-  - Live: https://dishes-planning-app.vercel.app (Vercel project `dishes-planning-app`). Redeploy after a change: `npx vercel deploy --prod --yes`. Not on GitHub; deployed from this folder with the Vercel CLI.
+  - Live: https://dishes-planning-app.vercel.app (Vercel project `dishes-planning-app`). Code: https://github.com/stellolding/dishes-planning-app (private). Pushing to `main` deploys automatically; `npx vercel deploy --prod --yes` also works from this folder.
 - **Prototype:** Design canvas artifact "What Should I Make — Slot Machine & Card Fan"
   https://claude.ai/artifact/5sggW6tPSFGp22peDLauV1 (slug `2778328d-0f8e-47db-b510-4662a8703040`)
   - `project/Fan.dc.html`: **the fan of cards, the only version I use.** The app is built from it.
