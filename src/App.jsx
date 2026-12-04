@@ -8,6 +8,12 @@ const POS = {
   2: [{ x: -52, y: 10, r: -6 }, { x: 52, y: 10, r: 6 }],
   3: [{ x: -80, y: 24, r: -11 }, { x: 0, y: 0, r: 0 }, { x: 80, y: 24, r: 11 }]
 };
+// How many different dishes an occasion can deal, counting a dish once even if it fits two courses.
+function dishCount(occ, lc) {
+  const n = new Set(occ.slots.flatMap((sl) => poolFor(sl, lc).list.map((d) => d.id))).size;
+  return n === 1 ? '1 dish' : n + ' dishes';
+}
+
 const SECTIONS = [
   { groups: [0], zh: '日常', label: 'Everyday' },
   { groups: [1], zh: '宴客', label: 'Special occasions' },
@@ -166,7 +172,7 @@ export default class App extends Component {
                   <span className="seal" aria-hidden="true" style={{ background: GCOLORS[o.g] }}>{CATS[o.slots[0].cat].glyph}</span>
                   <span className="txt">
                     <span className="name">{o.name}</span>
-                    <span className="count">{o.slots.length === 1 ? '1 dish' : o.slots.length + ' dishes'}</span>
+                    <span className="count">{dishCount(o, this.state.lc)}</span>
                   </span>
                 </button>
               ))}
@@ -321,7 +327,6 @@ export default class App extends Component {
                 )}
                 {list.map((d) => {
                   const picked = !!(chosen && chosen.id === d.id);
-                  const inHand = !picked && i === s.step && !s.finished && s.hand.includes(d.id);
                   return (
                     <button key={d.id} className={'item' + (picked ? ' picked' : '')} aria-pressed={picked}
                       onClick={() => (multi ? this.assign(i, d) : this.commit(d))}>
@@ -331,7 +336,6 @@ export default class App extends Component {
                         <span className="meta">{metaOf(d)}</span>
                       </span>
                       {picked && <span className="badge">Picked</span>}
-                      {inHand && <span className="badge hand">On the table</span>}
                     </button>
                   );
                 })}

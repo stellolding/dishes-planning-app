@@ -21,13 +21,14 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
 ## How the fan of cards works
 
 1. **Start screen:** the title 今天吃什么, a Low-carb switch, and occasion tiles in three groups:
-   - 日常 Everyday: Dinner, Simple dinner, Lunch, Meal prep, Breakfast
+   - 日常 Everyday: Dinner, Lunch, Meal prep, Breakfast
    - 宴客 Special occasions: Friends over, Fancy dinner, Fancy brunch, Party, Potluck
    - 甜品 · 学习 Dessert & learning: Western, Chinese, Learn something new
+   - Each tile shows how many different dishes it can deal (a dish in two courses counts once; with Low-carb on, only what would be dealt).
 2. **Dealing screen:** a "‹ Occasion · Group" chip goes back. Three face-down cards are dealt, and the center of each card back shows the course character (饭 main, 菜 veg, 凉 appetizer, 汤 soup, 甜 dessert, 早 breakfast, 糖 Chinese dessert, 宴 fancy/party, 聚 potluck, 学 learn).
    - Tap a card to flip it. The other two flip after a moment, and I can tap either of them to switch.
    - **Keep** saves the dish and deals the next course. **Redeal** draws from a shrinking deck and becomes **Reshuffle** when the deck runs out. No deck count is shown.
-   - **See all courses** (or "See all N" for one-course occasions) lists every course at once. I can assign one dish per course in any order, and tapping a picked dish again unpicks it. **Done** deals the first course still empty.
+   - **See all courses** (or "See all N" for one-course occasions) lists every course at once. I can assign one dish per course in any order, and tapping a picked dish again unpicks it. Picked dishes get a "Picked" badge (the prototype's "On the table" badge for the dealt hand was removed). **Done** deals the first course still empty.
    - The menu tray at the bottom lists each course. Tapping a row re-picks that course. A Recipe link appears when a dish has one. "Cooked it" toggles to "Logged". In the app this is saved to localStorage (`jtcsm.cooked`: date, occasion, dish names); tapping "Logged" again or changing the menu removes that entry.
 3. **Low-carb switch:** only deals dishes tagged low-carb. If a course has none (desserts, for example), it says so and shows everything. The app remembers the setting.
 
@@ -36,7 +37,6 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
 | Occasion | Courses (pools) |
 |---|---|
 | Dinner | Main (everyday) · Veg · Soup (everyday) |
-| Simple dinner | 1 everyday dish from my dinner list |
 | Lunch | 1 dish from my lunch list, everyday or fancy (includes lamb rib, chicken, chikhirtma and Turkish fish soups; not the tofu soup) |
 | Meal prep | Main (everyday) · Veg |
 | Breakfast | 1 everyday breakfast |
@@ -51,7 +51,7 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
 ## Dish data
 
 Each dish is `[name, courses, effort, lowCarb, note, recipeUrl]`:
-- **courses:** a space-separated list of tags: `main veg cold starter soup party bfast sweet csweet drink potluck learn lunch dinner`. `lunch`/`dinner` say which of my original lists a main came from.
+- **courses:** a space-separated list of tags: `main veg cold starter soup party bfast sweet csweet drink potluck learn lunch dinner`. `lunch`/`dinner` say which of my original lists a main came from (`dinner` is no longer used by an occasion since Simple dinner was removed).
 - **effort:** `e` everyday or `f` fancy. Claude sorted these. Examples: cold soba is everyday, miso soy sea bass is fancy; oatmeal is everyday, 萝卜烙 and ricotta pancakes are fancy.
 - **lowCarb:** Claude decided these too. Anything built on rice, noodles, bread or potato is not low-carb.
 - Family dishes ("Alex's pick" / "Stella's pick") are folded into the mains. There is no separate family occasion.

@@ -57,7 +57,6 @@ export const CATS = {
 
 export const OCCS = [
   { g: 0, name: 'Dinner', sub: 'Home-style: a main, a veg and a soup.', result: "Tonight's dinner", slots: [{ label: 'Main', cat: 'main', c: ['main'], e: 'e' }, { label: 'Veg', cat: 'veg', c: ['veg'] }, { label: 'Soup', cat: 'soup', c: ['soup'], e: 'e' }] },
-  { g: 0, name: 'Simple dinner', sub: 'One everyday dish, no fuss.', result: "Tonight's dinner", slots: [{ label: 'Dinner', cat: 'main', c: ['dinner'], e: 'e' }] },
   { g: 0, name: 'Lunch', sub: 'One everyday lunch dish.', result: 'Lunch is', slots: [{ label: 'Lunch', cat: 'main', c: ['lunch'] }] },
   { g: 0, name: 'Meal prep', sub: 'Batch a main and a veg side for the week.', result: "This week's prep", slots: [{ label: 'Main', cat: 'main', c: ['main'], e: 'e' }, { label: 'Veg', cat: 'veg', c: ['veg'] }] },
   { g: 0, name: 'Breakfast', sub: 'Quick, no-fuss mornings.', result: 'Breakfast is', slots: [{ label: 'Breakfast', cat: 'bfast', c: ['bfast'], e: 'e' }] },
