@@ -37,7 +37,7 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
 |---|---|
 | Dinner | Main (everyday) · Veg · Soup (everyday) |
 | Simple dinner | 1 everyday dish from my dinner list |
-| Lunch | 1 everyday dish from my lunch list |
+| Lunch | 1 dish from my lunch list, everyday or fancy (includes lamb rib, chicken, chikhirtma and Turkish fish soups; not the tofu soup) |
 | Meal prep | Main (everyday) · Veg |
 | Breakfast | 1 everyday breakfast |
 | Friends over | Main (all mains + party dishes) · Veg · Appetizer (凉拌 + starters) · Soup · Dessert (Western + Chinese) |
