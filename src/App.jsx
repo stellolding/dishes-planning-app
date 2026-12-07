@@ -1,16 +1,18 @@
 import { Component } from 'react';
 import { DISHES, CATS, OCCS, GROUPS, poolFor, metaOf, shuffle } from './dishes.js';
 import { loadSettings, saveSettings, logCooked, unlogCooked } from './storage.js';
+import { loadFont } from './fonts.js';
 
 // Visual styles to compare on this branch. ?style=… in the URL wins over the saved choice.
-const STYLES = [['porcelain', '青花'], ['lacquer', '漆'], ['ru', '汝窑']];
-const THEME_BG = { porcelain: '#F3ECDD', lacquer: '#141010', ru: '#E8ECE7' };
+const STYLES = [['porcelain', '青花'], ['lacquer', '漆'], ['ru', '汝窑'], ['mahjong', '麻将'], ['ticket', '饭票']];
+const THEME_BG = { porcelain: '#F3ECDD', lacquer: '#141010', ru: '#E8ECE7', mahjong: '#1D5442', ticket: '#EDE3C8' };
 function initialStyle() {
   const q = new URLSearchParams(location.search).get('style');
   return THEME_BG[q] ? q : (THEME_BG[loadSettings().style] ? loadSettings().style : 'porcelain');
 }
 function applyStyle(style) {
   document.documentElement.dataset.style = style;
+  if (style === 'ticket') loadFont('Noto Sans SC', '500;700;900');
   const meta = document.querySelector('meta[name=theme-color]');
   if (meta) meta.content = THEME_BG[style];
 }

@@ -83,7 +83,8 @@ Each dish is `[name, courses, effort, lowCarb, note, recipeUrl]`:
 
 ## Technical notes
 
-- **App font subset:** `src/main.jsx` builds the Noto Serif SC `text=` list at runtime from the dish data plus the UI characters, so new dishes need no manual step. If new UI text adds Chinese characters, add them to the `UI` string there.
+- **App font subset:** `src/fonts.js` builds the Google Fonts `text=` list at runtime from the dish data plus the UI characters, so new dishes need no manual step. If new UI text adds Chinese characters, add them to the `UI` string there. Noto Serif SC always loads; Noto Sans SC loads only for the 饭票 style.
+- **Style variants (comparison):** `?style=porcelain|lacquer|ru|mahjong|ticket` or the switch at the bottom of the start screen; `/compare.html` shows all side by side. Overrides live in `src/styles-variants.css` (漆, 汝窑) and `src/styles-mahjong-ticket.css` (麻将, 饭票).
 - **Prototype `.dc.html` rules:** `{{hole}}` lookups only (no expressions), events via handlers returned from `renderVals()`, no script-built DOM, `url()` only inside the `<helmet><style>` block. The prototype's font link still has a hand-made `text=` list: regenerate it when adding a dish with new Chinese characters there.
 - The deck logic, the "See all courses" assignment (`assign`, `closeAll`, `nextOpen`) and tappable tray rows (`goSlot`) are in the Fan component's class, and in `App` in `src/App.jsx`.
 

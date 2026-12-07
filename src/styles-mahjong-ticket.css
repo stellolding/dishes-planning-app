@@ -1,0 +1,229 @@
+/* Two more looks for comparison: ?style=mahjong and ?style=ticket (also in the style switch).
+   Like styles-variants.css, these only override the base 青花 look in styles.css. */
+
+/* ─────────────────────────────────────────────
+   麻将 Mahjong table. Dealing dishes like tiles:
+   green baize ground, ivory tiles with carved coloured characters,
+   jade-green tile backs, and visible tile thickness on everything you can tap.
+   ───────────────────────────────────────────── */
+[data-style='mahjong'] {
+  --paper: #1D5442; --ink: #F3EEDF; --muted: #A8C4B6; --red: #C0352A; --btn: rgba(255, 255, 255, 0.09); --tray: rgba(8, 30, 23, 0.32);
+  --ivory: #F4EEDF; --ivory-2: #E6DDC6; --carve: #22302B; --jade: #2F8A65; --jade-dark: #1E6849; --felt-line: rgba(243, 238, 223, 0.14);
+  --g0: #1F6E4B; --g1: #B8322A; --g2: #8A2F5C; --g3: #1F3F80;
+  color-scheme: dark;
+}
+[data-style='mahjong'] body {
+  background:
+    radial-gradient(110% 70% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%),
+    repeating-radial-gradient(circle at 30% 40%, rgba(0, 0, 0, 0.025) 0 1px, transparent 1px 3px),
+    #1D5442;
+}
+[data-style='mahjong'] a { color: #F2C77A; }
+[data-style='mahjong'] button:focus-visible { outline-color: #F2C77A; }
+[data-style='mahjong'] .header h1 { color: var(--ink); text-shadow: 0 2px 0 rgba(0, 0, 0, 0.25); }
+[data-style='mahjong'] .switch { color: var(--ink); }
+[data-style='mahjong'] .switch .track { border-color: var(--muted); }
+[data-style='mahjong'] .switch .knob { background: var(--muted); }
+[data-style='mahjong'] .switch[aria-checked='true'] .track { background: var(--ivory); border-color: var(--ivory); }
+[data-style='mahjong'] .switch[aria-checked='true'] .knob { background: var(--red); }
+
+/* Start screen: each occasion is an ivory tile standing on the felt. */
+[data-style='mahjong'] .section-head { border-bottom-color: var(--felt-line); }
+[data-style='mahjong'] .section-head .zh { color: var(--ink); }
+[data-style='mahjong'] .eyebrow { color: var(--muted); }
+[data-style='mahjong'] .tiles { gap: 10px 9px; }
+[data-style='mahjong'] .tile {
+  background: linear-gradient(180deg, #FAF6EC 0%, var(--ivory) 70%, var(--ivory-2) 100%); color: var(--carve); border-radius: 9px; margin-bottom: 5px;
+  box-shadow: 0 1px 0 #FFFDF6 inset, 0 3px 0 var(--ivory-2), 0 5px 0 var(--jade), 0 8px 12px rgba(0, 0, 0, 0.35);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+[data-style='mahjong'] .tile:hover { background: linear-gradient(180deg, #FFFCF4 0%, #F7F2E5 70%, var(--ivory-2) 100%); transform: translateY(-2px); }
+[data-style='mahjong'] .tile:active { transform: translateY(3px); box-shadow: 0 1px 0 #FFFDF6 inset, 0 1px 0 var(--ivory-2), 0 2px 0 var(--jade), 0 3px 6px rgba(0, 0, 0, 0.3); }
+[data-style='mahjong'] .tile .seal {
+  background: transparent; color: var(--gc); font-size: 27px; width: 32px;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9), 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+[data-style='mahjong'] .tile .txt { border-left: 1px solid rgba(34, 48, 43, 0.14); padding-left: 10px; }
+[data-style='mahjong'] .tile .count { color: #6A736B; }
+[data-style='mahjong'] .footer .rule { background: var(--felt-line); }
+[data-style='mahjong'] .footer .motto { color: var(--muted); }
+[data-style='mahjong'] .styles button { color: var(--muted); }
+[data-style='mahjong'] .styles button[aria-checked='true'] { background: rgba(0, 0, 0, 0.22); color: var(--ink); }
+
+/* Dealing screen */
+[data-style='mahjong'] .chip { background: rgba(0, 0, 0, 0.2); color: var(--ink); }
+[data-style='mahjong'] .chip svg { color: #F2C77A; }
+[data-style='mahjong'] .chip .group { color: var(--muted); }
+[data-style='mahjong'] .lc-note { color: #F2C77A; }
+
+/* Tile back: jade green, with the ivory body showing underneath and the course character pressed into it. */
+[data-style='mahjong'] .face { border-radius: 12px; }
+[data-style='mahjong'] .back {
+  padding: 10px;
+  background: radial-gradient(120% 80% at 30% 10%, #45A57E 0%, var(--jade) 45%, var(--jade-dark) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35), inset 0 -3px 0 rgba(0, 0, 0, 0.18), 0 6px 0 var(--ivory-2), 0 7px 0 #CFC4AA, 0 16px 26px rgba(0, 0, 0, 0.45);
+  overflow: visible;
+}
+[data-style='mahjong'] .back .panel { border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.14), inset 0 0 0 5px transparent, inset 0 0 0 6px rgba(0, 0, 0, 0.1); }
+[data-style='mahjong'] .back .medal { background: transparent; box-shadow: none; color: rgba(10, 55, 37, 0.55); }
+[data-style='mahjong'] .back .medal span { font-size: 54px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28), 0 -1px 0 rgba(0, 0, 0, 0.25); }
+
+/* Tile face: ivory, with the course character carved in red at the top and the dish name in ink. */
+[data-style='mahjong'] .front {
+  background: linear-gradient(180deg, #FCF9F0 0%, var(--ivory) 60%, #EDE5D0 100%); color: var(--carve);
+  box-shadow: inset 0 1px 0 #FFFFFF, inset 0 -3px 0 rgba(0, 0, 0, 0.05), 0 6px 0 var(--jade), 0 7px 0 var(--jade-dark), 0 16px 26px rgba(0, 0, 0, 0.45);
+  overflow: visible;
+}
+[data-style='mahjong'] .front .ghost { color: rgba(31, 110, 75, 0.09); overflow: hidden; }
+[data-style='mahjong'] .stamp { background: transparent; color: var(--red); font-size: 24px; width: 28px; text-shadow: 0 1px 0 #fff, 0 -1px 0 rgba(0, 0, 0, 0.15); }
+[data-style='mahjong'] .front .eyebrow { color: #6A736B; }
+[data-style='mahjong'] .front .dish { color: var(--carve); }
+[data-style='mahjong'] .front .meta { color: #6A736B; }
+
+/* Buttons sit on the felt like chunky chips. */
+[data-style='mahjong'] .btn { background: var(--btn); color: var(--ink); box-shadow: inset 0 0 0 1px var(--felt-line); border-radius: 12px; }
+[data-style='mahjong'] .btn.primary { background: var(--ivory); color: var(--red); box-shadow: 0 3px 0 var(--ivory-2), 0 5px 0 var(--jade), 0 8px 12px rgba(0, 0, 0, 0.3); margin-bottom: 5px; }
+[data-style='mahjong'] .btn.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--ivory-2), 0 2px 0 var(--jade); }
+[data-style='mahjong'] .btn.logged { background: var(--jade); color: var(--ivory); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); }
+
+[data-style='mahjong'] .tray { background: var(--tray); border-radius: 14px; box-shadow: inset 0 1px 6px rgba(0, 0, 0, 0.25); }
+[data-style='mahjong'] .tray-title { color: var(--ink); }
+[data-style='mahjong'] .row { color: var(--ink); }
+[data-style='mahjong'] .row:hover { background: rgba(255, 255, 255, 0.06); }
+[data-style='mahjong'] .row.current { background: rgba(255, 255, 255, 0.08); }
+[data-style='mahjong'] .row .label, [data-style='mahjong'] .row .pick { color: var(--muted); }
+[data-style='mahjong'] .row .pick.filled { color: var(--ink); }
+[data-style='mahjong'] .box { border: 1.5px dashed rgba(243, 238, 223, 0.35); color: var(--muted); border-radius: 5px; }
+[data-style='mahjong'] .box.filled { background: var(--ivory); color: var(--red); border: none; box-shadow: 0 2px 0 var(--jade); }
+
+/* See all */
+[data-style='mahjong'] .sheet { background: radial-gradient(110% 60% at 50% 0%, rgba(255, 255, 255, 0.07), transparent 60%), #1D5442; color: var(--ink); }
+[data-style='mahjong'] .sheet-head .eb { color: var(--muted); }
+[data-style='mahjong'] .pill { background: rgba(0, 0, 0, 0.2); color: var(--ink); }
+[data-style='mahjong'] .hint { color: var(--muted); border-bottom-color: var(--felt-line); }
+[data-style='mahjong'] .course-head .chosen { color: #F2C77A; }
+[data-style='mahjong'] .item { color: var(--ink); }
+[data-style='mahjong'] .item:hover { background: rgba(255, 255, 255, 0.06); }
+[data-style='mahjong'] .item.picked { background: rgba(0, 0, 0, 0.2); }
+[data-style='mahjong'] .item .meta { color: var(--muted); }
+[data-style='mahjong'] .item .seal { background: var(--ivory); color: var(--carve); border: none; border-radius: 5px; box-shadow: 0 2px 0 var(--ivory-2), 0 3px 0 var(--jade); }
+[data-style='mahjong'] .item.picked .seal { background: var(--ivory); color: var(--red); }
+[data-style='mahjong'] .badge { background: var(--ivory); color: var(--red); }
+
+
+/* ─────────────────────────────────────────────
+   饭票 Canteen meal ticket. Each dish is a printed ticket:
+   buff newsprint, flat printed inks (vermilion, bottle green, ink),
+   a heavy sans, perforated edges, a crooked rubber stamp, hard printed shadows. No gradients.
+   ───────────────────────────────────────────── */
+[data-style='ticket'] {
+  --paper: #EDE3C8; --ink: #1F1B15; --muted: #5E5545; --red: #C7361F; --btn: #F6EFDC; --tray: #F6EFDC;
+  --stock: #F7F0DD; --green: #2E6A44; --rule: 1.5px solid #1F1B15;
+  --g0: #2E6A44; --g1: #C7361F; --g2: #9C3A62; --g3: #23468F;
+  --serif: 'Noto Sans SC', 'PingFang SC', sans-serif;
+}
+[data-style='ticket'] body { background: #EDE3C8; }
+[data-style='ticket'] a { color: var(--red); }
+[data-style='ticket'] button:focus-visible { outline-color: var(--ink); }
+[data-style='ticket'] .header { border-bottom: 3px solid var(--ink); padding-bottom: 8px; }
+[data-style='ticket'] .header h1 { font-weight: 900; font-size: 36px; letter-spacing: 0.02em; }
+[data-style='ticket'] .switch { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 11px; }
+[data-style='ticket'] .switch .track { border-radius: 3px; border-color: var(--ink); }
+[data-style='ticket'] .switch .knob { border-radius: 1px; background: var(--ink); }
+[data-style='ticket'] .switch[aria-checked='true'] .track { background: var(--red); border-color: var(--ink); }
+[data-style='ticket'] .switch[aria-checked='true'] .knob { background: var(--stock); }
+
+/* Start screen: each occasion is a ticket stub, a printed block, then a perforation. */
+[data-style='ticket'] .section-head { border-bottom: none; padding-bottom: 0; }
+[data-style='ticket'] .section-head .zh { font-weight: 900; font-size: 17px; background: var(--ink); color: var(--stock); padding: 1px 7px; }
+[data-style='ticket'] .eyebrow { color: var(--ink); font-weight: 700; }
+[data-style='ticket'] .tiles { gap: 10px; }
+[data-style='ticket'] .tile { background: var(--stock); border: var(--rule); border-radius: 3px; box-shadow: 3px 3px 0 var(--ink); padding: 6px 8px 6px 6px; transition: transform 0.08s, box-shadow 0.08s; }
+[data-style='ticket'] .tile:hover { background: #FFF9E8; }
+[data-style='ticket'] .tile:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+[data-style='ticket'] .tile .seal { border-radius: 0; width: 38px; height: 40px; font-weight: 900; font-size: 22px; color: var(--stock); }
+[data-style='ticket'] .tile .txt { border-left: 2px dotted var(--ink); padding-left: 9px; align-self: stretch; justify-content: center; }
+[data-style='ticket'] .tile .name { font-weight: 700; }
+[data-style='ticket'] .tile .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+[data-style='ticket'] .footer .rule { background: var(--ink); height: 1.5px; }
+[data-style='ticket'] .footer .motto { color: var(--ink); font-weight: 900; letter-spacing: 0.4em; }
+[data-style='ticket'] .styles button { color: var(--muted); font-weight: 700; }
+[data-style='ticket'] .styles button[aria-checked='true'] { background: var(--ink); color: var(--stock); border-radius: 2px; }
+
+/* Dealing screen */
+[data-style='ticket'] .chip { background: var(--stock); border: var(--rule); border-radius: 3px; box-shadow: 2px 2px 0 var(--ink); }
+[data-style='ticket'] .chip .group { color: var(--muted); }
+[data-style='ticket'] .lc-note { color: var(--red); font-weight: 600; }
+
+/* Ticket back: notched (perforated) top and bottom edges, a green printed frame,
+   饭票 / 壹份 printed in it, and the course character as a crooked red rubber stamp. */
+[data-style='ticket'] .face { border-radius: 3px; }
+[data-style='ticket'] .back {
+  padding: 12px 9px;
+  background:
+    radial-gradient(circle at 7px 0, var(--paper) 3.5px, transparent 4px) top left / 14px 8px repeat-x,
+    radial-gradient(circle at 7px 8px, var(--paper) 3.5px, transparent 4px) bottom left / 14px 8px repeat-x,
+    var(--stock);
+  box-shadow: 4px 4px 0 rgba(31, 27, 21, 0.85);
+}
+[data-style='ticket'] .back .panel {
+  position: relative; border-radius: 0; flex-direction: column; justify-content: space-between; padding: 8px 0;
+  box-shadow: inset 0 0 0 3px var(--green), inset 0 0 0 6px var(--stock), inset 0 0 0 7px var(--green);
+}
+[data-style='ticket'] .back .panel::before,
+[data-style='ticket'] .back .panel::after { font-family: var(--serif); font-weight: 900; color: var(--green); font-size: 15px; letter-spacing: 0.5em; margin-right: -0.5em; }
+[data-style='ticket'] .back .panel::before { content: '饭票'; margin-top: 4px; }
+[data-style='ticket'] .back .panel::after { content: '壹份'; margin-bottom: 4px; font-size: 12px; }
+[data-style='ticket'] .back .medal {
+  width: 64px; height: 64px; background: transparent; color: var(--red); transform: rotate(-9deg); opacity: 0.9;
+  box-shadow: 0 0 0 2.5px var(--red), 0 0 0 5px var(--stock), 0 0 0 6.5px var(--red);
+}
+[data-style='ticket'] .back .medal span { font-weight: 900; font-size: 32px; }
+
+/* Ticket face: the dish printed in heavy type, a red stamp block, the same notches. */
+[data-style='ticket'] .front {
+  background:
+    radial-gradient(circle at 7px 0, var(--paper) 3.5px, transparent 4px) top left / 14px 8px repeat-x,
+    radial-gradient(circle at 7px 8px, var(--paper) 3.5px, transparent 4px) bottom left / 14px 8px repeat-x,
+    #FBF6E7;
+  color: var(--ink); padding: 16px 13px; box-shadow: 4px 4px 0 var(--ink), inset 0 0 0 1.5px var(--ink);
+}
+[data-style='ticket'] .front .ghost { color: rgba(199, 54, 31, 0.08); font-weight: 900; }
+[data-style='ticket'] .front .top { border-bottom: 2px dotted var(--ink); padding-bottom: 8px; }
+[data-style='ticket'] .stamp { border-radius: 0; font-weight: 900; background: var(--red); }
+[data-style='ticket'] .front .eyebrow { color: var(--ink); font-weight: 700; }
+[data-style='ticket'] .front .dish { font-weight: 900; font-size: 19px; line-height: 1.15; overflow-wrap: anywhere; }
+[data-style='ticket'] .front .meta { color: var(--muted); font-weight: 500; }
+
+/* Buttons are printed blocks with a hard shadow; pressing them prints them down. */
+[data-style='ticket'] .btn { background: var(--btn); color: var(--ink); border: var(--rule); border-radius: 3px; box-shadow: 3px 3px 0 var(--ink); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: 12px; padding: 0 10px; white-space: nowrap; }
+[data-style='ticket'] .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--ink); }
+[data-style='ticket'] .btn.primary { background: var(--red); color: var(--stock); }
+[data-style='ticket'] .btn.logged { background: var(--green); color: var(--stock); }
+
+[data-style='ticket'] .tray { background: var(--tray); border: var(--rule); border-radius: 3px; box-shadow: 3px 3px 0 var(--ink); gap: 0; }
+[data-style='ticket'] .tray-title { font-weight: 900; border-bottom: 3px solid var(--ink); margin-bottom: 4px; }
+[data-style='ticket'] .tray-line + .tray-line { border-top: 1.5px dotted rgba(31, 27, 21, 0.5); }
+[data-style='ticket'] .row { border-radius: 0; }
+[data-style='ticket'] .row:hover { background: #EFE6CC; }
+[data-style='ticket'] .row.current { background: #F1E5C2; }
+[data-style='ticket'] .box { border-radius: 0; border: 1.5px dashed var(--ink); color: var(--ink); font-weight: 900; }
+[data-style='ticket'] .box.filled { background: var(--red); color: var(--stock); }
+[data-style='ticket'] .row .pick { font-weight: 500; }
+[data-style='ticket'] .row .pick.filled { font-weight: 900; }
+
+/* See all */
+[data-style='ticket'] .sheet { background: var(--paper); }
+[data-style='ticket'] .sheet-head { border-bottom: 3px solid var(--ink); padding-bottom: 8px; }
+[data-style='ticket'] .sheet-head .title { font-weight: 900; }
+[data-style='ticket'] .pill { background: var(--stock); border: var(--rule); border-radius: 3px; box-shadow: 2px 2px 0 var(--ink); }
+[data-style='ticket'] .hint { border-bottom: none; color: var(--muted); }
+[data-style='ticket'] .course-head { border-bottom: var(--rule); margin: 0 8px; padding: 0 0 4px; }
+[data-style='ticket'] .course-head .chosen { color: var(--red); font-weight: 900; }
+[data-style='ticket'] .item { border-radius: 0; border-bottom: 1.5px dotted rgba(31, 27, 21, 0.35); }
+[data-style='ticket'] .item:hover { background: #E6DBBC; }
+[data-style='ticket'] .item.picked { background: #F1D9C9; }
+[data-style='ticket'] .item .seal { border-radius: 0; border: 1.5px solid var(--ink); color: var(--ink); font-weight: 900; }
+[data-style='ticket'] .item.picked .seal { background: var(--red); color: var(--stock); border-color: var(--ink); }
+[data-style='ticket'] .item .name { font-weight: 700; }
+[data-style='ticket'] .badge { background: var(--red); border-radius: 2px; transform: rotate(-4deg); font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
