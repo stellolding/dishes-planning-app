@@ -1,0 +1,132 @@
+/* Two alternative looks, picked with the style switch on the start screen or ?style=lacquer / ?style=ru.
+   The base file is the current 青花 porcelain look; these only override it. */
+
+/* ─────────────────────────────────────────────
+   漆 Lacquer: a night banquet. Black lacquer ground,
+   cinnabar lacquer card backs with gold-line (描金) borders and ruyi clouds,
+   black lacquer card faces with a gold hairline.
+   ───────────────────────────────────────────── */
+[data-style='lacquer'] {
+  --paper: #141010; --ink: #F0E7D8; --muted: #A39687; --red: #B8392B; --btn: #2A2220; --tray: #1C1614;
+  --gold: #D2AE63; --hair: rgba(210, 174, 99, 0.22);
+  --g0: #3D6A57; --g1: #A8322D; --g2: #7A3350; --g3: #2B4A7E;
+  color-scheme: dark;
+}
+[data-style='lacquer'] body { background: radial-gradient(120% 60% at 50% -8%, #2B1D19 0%, #141010 62%) fixed, #141010; }
+[data-style='lacquer'] a { color: var(--gold); }
+[data-style='lacquer'] button:focus-visible { outline-color: var(--gold); }
+[data-style='lacquer'] .header h1 { color: var(--ink); letter-spacing: 0.1em; }
+[data-style='lacquer'] .switch .track { border-color: #6B5E53; }
+[data-style='lacquer'] .switch .knob { background: #6B5E53; }
+[data-style='lacquer'] .switch[aria-checked='true'] .knob { background: #F0E7D8; }
+
+[data-style='lacquer'] .section-head { border-bottom-color: var(--hair); }
+[data-style='lacquer'] .section-head .zh { color: var(--gold); letter-spacing: 0.08em; }
+[data-style='lacquer'] .tile { background: #1E1715; box-shadow: inset 0 0 0 1px var(--hair); border-radius: 8px; }
+[data-style='lacquer'] .tile:hover { background: #271E1B; }
+[data-style='lacquer'] .tile .seal { color: #F3E3C0; border-radius: 3px; box-shadow: inset 0 0 0 1px rgba(210, 174, 99, 0.55), inset 0 0 0 3px var(--gc), inset 0 0 0 3.6px rgba(210, 174, 99, 0.4); }
+[data-style='lacquer'] .footer .rule { background: var(--hair); }
+[data-style='lacquer'] .footer .motto { color: #8C7D6E; }
+
+[data-style='lacquer'] .chip { background: #241C1A; box-shadow: inset 0 0 0 1px var(--hair); }
+[data-style='lacquer'] .chip svg { color: var(--gold); }
+[data-style='lacquer'] .lc-note { color: var(--gold); }
+
+[data-style='lacquer'] .back { background: #8E2416 url('./assets/lacquer-back.svg') center/100% 100% no-repeat; box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6); border-radius: 12px; }
+[data-style='lacquer'] .back .medal { width: 70px; height: 70px; background: transparent; color: var(--gold); box-shadow: 0 0 0 1.3px var(--gold), inset 0 0 0 4px transparent, inset 0 0 0 4.7px rgba(210, 174, 99, 0.7); }
+[data-style='lacquer'] .back .medal span { font-size: 34px; }
+[data-style='lacquer'] .front { border-radius: 12px; color: var(--ink); background: linear-gradient(165deg, #2A201D 0%, #161110 55%, #0F0B0A 100%); box-shadow: 0 16px 32px rgba(0, 0, 0, 0.6), inset 0 0 0 1px rgba(210, 174, 99, 0.5), inset 0 0 0 5px #161110, inset 0 0 0 5.6px rgba(210, 174, 99, 0.25); }
+[data-style='lacquer'] .front .ghost { color: rgba(210, 174, 99, 0.09); }
+[data-style='lacquer'] .front .dish { color: #F4EBDB; }
+[data-style='lacquer'] .front .eyebrow { color: var(--gold); }
+[data-style='lacquer'] .stamp { background: var(--red); color: #F3E3C0; }
+
+[data-style='lacquer'] .btn { background: var(--btn); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); }
+[data-style='lacquer'] .btn.primary { background: linear-gradient(#BE3D2E, #9C2E21); color: #FBEFD9; box-shadow: inset 0 0 0 1px rgba(210, 174, 99, 0.45); }
+[data-style='lacquer'] .btn.logged { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+
+[data-style='lacquer'] .tray { background: var(--tray); box-shadow: inset 0 0 0 1px var(--hair); border-radius: 10px; }
+[data-style='lacquer'] .tray-title { color: var(--gold); }
+[data-style='lacquer'] .row:hover { background: #261E1B; }
+[data-style='lacquer'] .row.current { background: #2A211E; }
+[data-style='lacquer'] .box { border-color: #5E5249; color: #8C7D6E; }
+[data-style='lacquer'] .box.filled { background: var(--red); color: #F3E3C0; }
+
+[data-style='lacquer'] .sheet { background: radial-gradient(120% 50% at 50% -10%, #2B1D19 0%, #141010 60%), #141010; }
+[data-style='lacquer'] .pill { background: var(--btn); color: var(--ink); box-shadow: inset 0 0 0 1px var(--hair); }
+[data-style='lacquer'] .hint { border-bottom-color: var(--hair); }
+[data-style='lacquer'] .course-head .eyebrow { color: var(--gold); }
+[data-style='lacquer'] .course-head .chosen { color: #E07A62; }
+[data-style='lacquer'] .item:hover { background: #221A18; }
+[data-style='lacquer'] .item.picked { background: rgba(184, 57, 43, 0.2); }
+[data-style='lacquer'] .item .seal { color: var(--gold); border-color: rgba(210, 174, 99, 0.6); }
+[data-style='lacquer'] .item.picked .seal { background: var(--red); color: #F3E3C0; }
+[data-style='lacquer'] .badge { background: transparent; color: var(--gold); box-shadow: inset 0 0 0 1px var(--gold); }
+
+/* ─────────────────────────────────────────────
+   汝窑 Ru ware: Song-dynasty restraint. Cool porcelain-white ground,
+   天青 sky-after-rain glaze with fine crackle on the card backs,
+   soft glazed shapes everywhere, lighter serif weights, no red.
+   ───────────────────────────────────────────── */
+[data-style='ru'] {
+  --paper: #E8ECE7; --ink: #232C2A; --muted: #5C6965; --red: #3E6158; --btn: #D6DFDA; --tray: #F2F4F0;
+  --hair: #C5D0CB; --glaze: #8FAEA6;
+  --g0: #7FA29A; --g1: #B4695C; --g2: #7C5C7A; --g3: #34508A;
+  --serif: 'Noto Serif SC', 'Songti SC', serif;
+}
+[data-style='ru'] body { background: linear-gradient(180deg, #EEF1ED 0%, #E3E8E3 100%) fixed, #E8ECE7; }
+[data-style='ru'] a { color: #3E6158; }
+[data-style='ru'] .header h1 { font-weight: 500; letter-spacing: 0.16em; color: #26312E; }
+[data-style='ru'] .switch { font-weight: 500; color: var(--muted); }
+[data-style='ru'] .switch .track { border-color: #9DAAA5; }
+[data-style='ru'] .switch .knob { background: #9DAAA5; }
+
+[data-style='ru'] .section-head { border-bottom: none; padding-bottom: 2px; }
+[data-style='ru'] .section-head .zh { font-weight: 500; letter-spacing: 0.1em; }
+[data-style='ru'] .eyebrow { font-weight: 500; letter-spacing: 0.14em; }
+[data-style='ru'] .tiles { gap: 10px; }
+[data-style='ru'] .tile { background: #F6F7F4; border-radius: 18px; min-height: 60px; box-shadow: 0 1px 2px rgba(35, 50, 46, 0.06), 0 6px 16px rgba(35, 50, 46, 0.05); }
+[data-style='ru'] .tile:hover { background: #FBFCFA; }
+[data-style='ru'] .tile .seal { border-radius: 50%; font-weight: 500; font-size: 16px; color: #FAFBF8;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%), var(--gc);
+  box-shadow: inset 0 -2px 4px rgba(0, 0, 0, 0.12); }
+[data-style='ru'] .tile .name { font-weight: 500; }
+[data-style='ru'] .footer .rule { background: #B9C6C0; }
+[data-style='ru'] .footer .motto { color: #7C8A85; font-weight: 400; }
+
+[data-style='ru'] .chip { background: #DCE4DF; font-weight: 500; }
+
+[data-style='ru'] .face { border-radius: 20px; }
+[data-style='ru'] .back { padding: 9px; background: #A9BFB8 url('./assets/ru-back.svg') center/cover no-repeat; box-shadow: 0 12px 26px rgba(38, 60, 54, 0.26), inset 0 0 0 1px rgba(255, 255, 255, 0.35); }
+[data-style='ru'] .back .medal { width: 64px; height: 64px; background: radial-gradient(circle at 40% 35%, rgba(235, 243, 240, 0.55), rgba(200, 216, 210, 0.2)); color: #2F4C45; box-shadow: inset 0 1px 3px rgba(40, 64, 58, 0.35), 0 1px 0 rgba(255, 255, 255, 0.5); }
+[data-style='ru'] .back .medal span { font-weight: 500; font-size: 30px; text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45); }
+[data-style='ru'] .front { background: linear-gradient(172deg, #FCFCF9 0%, #F1F4F0 100%); box-shadow: 0 12px 28px rgba(38, 60, 54, 0.24), inset 0 0 0 1px rgba(143, 174, 166, 0.45); }
+[data-style='ru'] .front .ghost { color: rgba(80, 122, 112, 0.08); font-weight: 500; }
+[data-style='ru'] .front .dish { font-weight: 500; font-size: 18px; }
+[data-style='ru'] .stamp { border-radius: 50%; font-weight: 500; font-size: 13px; color: #FAFBF8;
+  background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%), var(--glaze); }
+
+[data-style='ru'] .btn { border-radius: 999px; font-weight: 500; background: var(--btn); }
+[data-style='ru'] .btn.primary { background: #3E6158; color: #F6F8F5; }
+[data-style='ru'] .btn.logged { background: #F6F7F4; color: #3E6158; box-shadow: inset 0 0 0 1px #8FAEA6; }
+
+[data-style='ru'] .tray { border-radius: 20px; box-shadow: 0 1px 2px rgba(35, 50, 46, 0.06), 0 8px 20px rgba(35, 50, 46, 0.06); }
+[data-style='ru'] .tray-title { font-weight: 500; letter-spacing: 0.04em; }
+[data-style='ru'] .row { border-radius: 12px; }
+[data-style='ru'] .row:hover { background: #E8EEEA; }
+[data-style='ru'] .row.current { background: #E3EAE6; }
+[data-style='ru'] .box { border-radius: 50%; border-color: #A8B6B1; font-weight: 500; }
+[data-style='ru'] .box.filled { color: #FAFBF8; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%), var(--glaze); }
+[data-style='ru'] .row .pick.filled { font-weight: 500; }
+
+[data-style='ru'] .sheet { background: linear-gradient(180deg, #EEF1ED 0%, #E3E8E3 100%); }
+[data-style='ru'] .sheet-head .title { font-weight: 500; }
+[data-style='ru'] .pill { font-weight: 500; }
+[data-style='ru'] .hint { border-bottom-color: var(--hair); }
+[data-style='ru'] .course-head .chosen { color: #3E6158; font-weight: 500; }
+[data-style='ru'] .item { border-radius: 14px; }
+[data-style='ru'] .item:hover { background: #DFE7E2; }
+[data-style='ru'] .item.picked { background: #D5E2DC; }
+[data-style='ru'] .item .seal { border-radius: 50%; font-weight: 500; color: #3E6158; border-color: #8FAEA6; }
+[data-style='ru'] .item.picked .seal { color: #FAFBF8; background: radial-gradient(circle at 34% 28%, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0) 55%), var(--glaze); }
+[data-style='ru'] .badge { background: #3E6158; font-weight: 500; }
