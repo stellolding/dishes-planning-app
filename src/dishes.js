@@ -23,6 +23,7 @@ export const DISHES = [
   ['Agedashi tofu', 'starter', 'f', 0], ['Baba ganoush', 'starter potluck', 'f', 1], ['Muhammara', 'starter potluck', 'f', 0],
   ['豆腐脑', 'starter bfast', 'e', 1], ['Drunken mussels', 'starter', 'f', 1], ['Garlic lemon scallops', 'starter', 'f', 1],
   ['Beef negimaki', 'starter', 'f', 1], ['Seafood or veggie tempura', 'starter', 'f', 0], ['Mushroom gravy', 'potluck', 'f', 0, 'Friendsgiving side'],
+  ['Garlic bread', 'starter', 'e', 0], ['Mozzarella snowmen', 'starter potluck', 'f', 1], ['Garlic butter shrimp', 'starter', 'e', 1], ['Baked mussels', 'starter', 'f', 1],
   ['Butternut squash soup', 'soup', 'e', 0], ['Pea soup', 'soup', 'e', 0], ['Piti soup', 'soup', 'f', 0], ['Pork rib, corn & carrot soup', 'soup', 'e', 0],
   ['Lamb rib & radish soup', 'soup lunch', 'e', 1], ['Chinese-style chicken soup', 'soup lunch', 'e', 1], ['Georgian chikhirtma', 'soup lunch', 'f', 1],
   ['Turkish-style fish soup', 'soup lunch', 'f', 1], ['西红柿鸡蛋汤', 'soup', 'e', 1], ['鱼头汤', 'soup', 'e', 1], ['Pork bone soup (gamjatang)', 'soup', 'f', 0],
@@ -56,12 +57,12 @@ export const CATS = {
 };
 
 export const OCCS = [
-  { g: 0, name: 'Dinner', sub: 'Home-style: a main, a veg and a soup.', result: "Tonight's dinner", slots: [{ label: 'Main', cat: 'main', c: ['main'], e: 'e' }, { label: 'Veg', cat: 'veg', c: ['veg'] }, { label: 'Soup', cat: 'soup', c: ['soup'], e: 'e' }] },
+  { g: 0, name: 'Dinner', sub: 'Home-style: a main, a veg, a soup and an appetizer.', result: "Tonight's dinner", slots: [{ label: 'Main', cat: 'main', c: ['main'], e: 'e' }, { label: 'Veg', cat: 'veg', c: ['veg'] }, { label: 'Soup', cat: 'soup', c: ['soup'], e: 'e' }, { label: 'Appetizer', cat: 'starter', c: ['starter', 'cold'] }] },
   { g: 0, name: 'Lunch', sub: 'One everyday lunch dish.', result: 'Lunch is', slots: [{ label: 'Lunch', cat: 'main', c: ['lunch'] }] },
   { g: 0, name: 'Meal prep', sub: 'One dish to batch for the week.', result: "This week's prep", slots: [{ label: 'Meal prep', cat: 'main', c: ['prep'], split: [['east', 'Eastern'], ['west', 'Western']] }] },
   { g: 0, name: 'Breakfast', sub: 'Quick, no-fuss mornings.', result: 'Breakfast is', slots: [{ label: 'Breakfast', cat: 'bfast', c: ['bfast'], e: 'e' }] },
   { g: 1, name: 'Friends over', sub: 'Chinese-style spread: a main, a veg, an appetizer, a soup and dessert.', result: "Tonight's menu", slots: [{ label: 'Main', cat: 'main', c: ['main', 'party'] }, { label: 'Veg', cat: 'veg', c: ['veg'] }, { label: 'Appetizer', cat: 'cold', c: ['cold', 'starter'] }, { label: 'Soup', cat: 'soup', c: ['soup'] }, { label: 'Dessert', cat: 'sweet', c: ['sweet', 'csweet'] }] },
-  { g: 1, name: 'Fancy dinner', sub: 'Not an everyday thing, but worth the effort.', result: 'Tonight we feast', slots: [{ label: 'Something nice', cat: 'party', c: ['main', 'party'], e: 'f' }] },
+  { g: 1, name: 'Fancy dinner', sub: 'Not an everyday thing, but worth the effort.', result: 'Tonight we feast', slots: [{ label: 'Something nice', cat: 'party', c: ['main', 'party'], e: 'f' }, { label: 'Appetizer', cat: 'starter', c: ['starter', 'cold'] }] },
   { g: 1, name: 'Fancy brunch', sub: 'Slow mornings when you feel like making something.', result: 'Brunch is', slots: [{ label: 'Brunch', cat: 'bfast', c: ['bfast'], e: 'f' }] },
   { g: 1, name: 'Party', sub: 'A star dish, an appetizer, and something sweet or to sip.', result: 'Party menu', slots: [{ label: 'Star dish', cat: 'party', c: ['party'] }, { label: 'Appetizer', cat: 'starter', c: ['starter', 'cold'] }, { label: 'Sweet or sip', cat: 'sweet', c: ['sweet', 'csweet', 'drink'] }] },
   { g: 1, name: 'Potluck', sub: 'Friendsgiving and the like: one dish that travels well.', result: "You're bringing", slots: [{ label: 'Bring-along', cat: 'potluck', c: ['potluck'] }] },

@@ -36,12 +36,12 @@ A personal app for picking dishes I already know how to cook, by occasion. It is
 
 | Occasion | Courses (pools) |
 |---|---|
-| Dinner | Main (everyday) · Veg · Soup (everyday) |
+| Dinner | Main (everyday) · Veg · Soup (everyday) · Appetizer (starters + 凉拌) |
 | Lunch | 1 dish from my lunch list, everyday or fancy (includes lamb rib, chicken, chikhirtma and Turkish fish soups; not the tofu soup) |
 | Meal prep | 1 dish from my meal-prep list (`prep` tag): everyday mains that keep, plus 豆腐包菜米纸, 西红柿炒蛋, cauliflower with bacon, edamame with tiny shrimp and 毛豆炒咸肉. See all splits it into Eastern and Western. Noodle/pasta dishes, 红烧豆腐 and 蟹黄蛋 are left out (they are in Dinner and Lunch). |
 | Breakfast | 1 everyday breakfast |
 | Friends over | Main (all mains + party dishes) · Veg · Appetizer (凉拌 + starters) · Soup · Dessert (Western + Chinese) |
-| Fancy dinner | 1 fancy main or party dish |
+| Fancy dinner | 1 fancy main or party dish · Appetizer (starters + 凉拌) |
 | Fancy brunch | 1 fancy breakfast |
 | Party | Star dish (party) · Appetizer (starters + 凉拌) · Sweet or sip (desserts + drinks) |
 | Potluck | 1 dish that travels well |
